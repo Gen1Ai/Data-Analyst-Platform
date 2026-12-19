@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sidebar: 288px;
+}
+
+html, body { height: 100%; }
+body { @apply bg-panel text-ink antialiased; }
+
+.md-body h1 { font-size: 1.25rem; font-weight: 700; margin: .8rem 0 .4rem; border-bottom: 1px solid #e2e8f0; padding-bottom: .25rem; }
+.md-body h2 { font-size: 1.05rem; font-weight: 600; margin: .7rem 0 .3rem; }
+.md-body h3 { font-size: .95rem; font-weight: 600; margin: .6rem 0 .3rem; }
+.md-body p { margin: .35rem 0; }
+.md-body ul, .md-body ol { margin: .35rem 0 .35rem 1.2rem; }
+.md-body li { margin: .15rem 0; }
+.md-body code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: .85em; font-family: ui-monospace, monospace; }
+.md-body pre { background: #0f172a; color: #e2e8f0; padding: .8rem; border-radius: 8px; overflow-x: auto; font-size: .8rem; margin: .5rem 0; }
+.md-body pre code { background: transparent; color: inherit; padding: 0; }
+.md-body table { border-collapse: collapse; margin: .6rem 0; font-size: .85rem; }
+.md-body th, .md-body td { border: 1px solid #cbd5e1; padding: 5px 9px; text-align: left; }
+.md-body th { background: #f1f5f9; }
+.md-body a { color: #2563eb; text-decoration: underline; }
+
+@keyframes pulse-dot { 0%,100% { opacity: .3 } 50% { opacity: 1 } }
+.exec-pulse { animation: pulse-dot 1.2s ease-in-out infinite; }

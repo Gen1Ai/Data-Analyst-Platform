@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: analyst
+      POSTGRES_PASSWORD: analyst
+      POSTGRES_DB: data_analyst
+    volumes: [dbdata:/var/lib/postgresql/data]
+    ports: ["5432:5432"]
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg://analyst:analyst@db:5432/data_analyst
+      SECRET_KEY: ${SECRET_KEY:?set in environment}
+      ENCRYPTION_MASTER_KEY: ${ENCRYPTION_MASTER_KEY:?set in environment}
+      CORS_ORIGINS: http://localhost:3000
+    depends_on: [db]
+    ports: ["8000:8000"]
+    volumes:
+      - uploads:/srv/storage
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    environment:
+      NEXT_PUBLIC_API: http://localhost:8000
+    ports: ["3000:3000"]
+    depends_on: [backend]
+
+volumes:
+  dbdata:
+  uploads:
