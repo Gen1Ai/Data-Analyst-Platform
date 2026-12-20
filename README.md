@@ -1,5 +1,8 @@
 # Autonomous Multi-Agent AI Data Analyst Platform
 
+![Autonomous Data Analyst](assets/launch.gif)
+
+
 One intelligent **Data Analyst Manager** agent orchestrates **16 specialized
 sub-agents** through a real LangGraph graph. Users talk to one system; the
 Manager plans, delegates, monitors, verifies, and answers. Users bring their
@@ -76,5 +79,3 @@ reports, settings). Interactive docs at `/docs` when the backend is running.
 - `duckdb` + `xlrd` are optional extras (legacy .xls support).
 
 
-## Launch
-![Launch GIF](assets/launch.gif)
