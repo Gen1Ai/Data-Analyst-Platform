@@ -74,3 +74,7 @@ reports, settings). Interactive docs at `/docs` when the backend is running.
 - SQLite by default; `langgraph-checkpoint-sqlite` gives per-user checkpoint
   DBs. Move to Postgres checkpointing at scale.
 - `duckdb` + `xlrd` are optional extras (legacy .xls support).
+
+
+## Launch
+![Launch GIF](assets/launch.gif)
